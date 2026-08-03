@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oways Othman — Portfolio
 
-## Getting Started
+My personal portfolio site: a single-page site introducing me, my work
+experience and education, and a showcase of projects I've built.
 
-First, run the development server:
+## Screenshots
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Hero / About** — light and dark mode
+
+<p>
+  <img src="docs/screenshots/hero-light.png" alt="Hero and About section in light mode" width="49%" />
+  <img src="docs/screenshots/hero-dark.png" alt="Hero and About section in dark mode" width="49%" />
+</p>
+
+**Experience** — with company logos on the timeline
+
+<img src="docs/screenshots/experience.png" alt="Experience section with company logos" width="100%" />
+
+**Projects** — each card has a screenshot carousel and links to the repo
+
+<img src="docs/screenshots/projects.png" alt="Projects section with screenshot carousels" width="100%" />
+
+## Features
+
+- **Sections**: Hero, About (bio + skills + languages), Experience (with
+  company logos), Education, Projects, Contact.
+- **Project carousels**: each project card cycles through multiple
+  screenshots, with hover arrows (always visible on mobile) and a click
+  anywhere on the card to open its GitHub repo.
+- **Light / dark theme**: toggle in the navbar, persisted across visits,
+  defaults to system preference.
+- **English / German**: full UI and content translation via a language
+  switcher in the navbar, persisted across visits.
+- **Skill icons**: each technology in the About section shows its real
+  brand icon (HTML5, CSS3, TypeScript, React, Next.js, Git, PostgreSQL,
+  etc).
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) (App Router) + React + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [next-themes](https://github.com/pacocoursey/next-themes) for the
+  light/dark toggle
+- [react-icons](https://react-icons.github.io/react-icons/) for skill and
+  social icons
+
+## Project structure
+
+```
+src/
+  app/            # Next.js App Router: layout, page, icon, globals.css
+  components/     # Section components (Hero, About, Experience, ...)
+  context/        # LanguageContext (i18n state)
+  i18n/           # en.ts / de.ts dictionaries + shared types
+public/
+  images/         # Profile photo, company logos, project screenshots
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+All page content (name, bio, experience, education, projects, skills)
+lives in [`src/i18n/en.ts`](src/i18n/en.ts) and
+[`src/i18n/de.ts`](src/i18n/de.ts) — edit those two files to update the
+site's content in both languages.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Getting started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) to view it.
 
-To learn more about Next.js, take a look at the following resources:
+## Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
